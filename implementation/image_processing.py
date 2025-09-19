@@ -20,7 +20,7 @@ import interfaces
 
 import numpy as np
 
-
+import time
 class ImageProcessing(interfaces.IImageProcessing):
     """
     Реализация интерфейса IImageProcessing с использованием библиотеки OpenCV.
@@ -37,7 +37,10 @@ class ImageProcessing(interfaces.IImageProcessing):
         circle_detection(image): Обнаруживает окружности (HoughCircles).
     """
 
-    def _convolution(self, image: np.ndarray, kernel: np.ndarray) -> np.ndarray:
+    def get_default_kernel(self):
+        """Возвращает ядро размытия 3x3 по умолчанию"""
+        return np.ones((9, 9), dtype=np.float32) / 81.0
+    def _convolution(self, image: np.ndarray, kernel: np.ndarray = None) -> np.ndarray:
         """
         Выполняет свёртку изображения с заданным ядром.
 
@@ -50,7 +53,38 @@ class ImageProcessing(interfaces.IImageProcessing):
         Returns:
             np.ndarray: Изображение после применения свёртки.
         """
+        etime = time.time()
+        if kernel is None:
+            kernel = self.get_default_kernel()
+        etime = time.time() - etime
+        print(f"Функция _convolution сработала за {etime:.3f} секунд.")
         return cv2.filter2D(image, -1, kernel)
+
+    def _convolution_custom(self, image: np.ndarray, kernel: np.ndarray = None) -> np.ndarray:
+        etime = time.time()
+        if kernel is None:
+            kernel = self.get_default_kernel()
+        kx, ky = kernel.shape
+        padix, padiy = kx // 2, ky // 2
+
+        if image.ndim == 2:
+            padded = np.pad(image.astype(np.float32), ((padix, padix), (padiy, padiy)), mode='reflect')
+            result = np.zeros_like(image, dtype=np.float32)
+            y, x = result.shape
+            for i in range(y):
+                for j in range(x):
+                    result[i, j] = np.sum(padded[i:i + kx, j:j + ky] * kernel)
+        elif image.ndim == 3:
+            y, x, c = image.shape
+            result = np.zeros((y, x, c), dtype=np.float32)
+            for l in range(c):
+                padded = np.pad(image[..., l].astype(np.float32), ((padix, padix), (padiy, padiy)), mode='reflect')
+                for i in range(y):
+                    for j in range(x):
+                        result[i, j, l] = np.sum(padded[i:i + kx, j:j + ky] * kernel)
+        etime = time.time() - etime
+        print(f"Функция _convolution_custom сработала за {etime:.3f} секунд.")
+        return result
 
     def _rgb_to_grayscale(self, image: np.ndarray) -> np.ndarray:
         """
@@ -67,6 +101,25 @@ class ImageProcessing(interfaces.IImageProcessing):
         """
         return cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
 
+    def _rgb_to_grayscale_custom(self, image: np.ndarray) -> np.ndarray:
+        """
+        Преобразует RGB-изображение в оттенки серого.
+
+        Использует функцию cv2.cvtColor для преобразования цветного изображения
+        в чёрно-белое.
+
+        Args:
+            image (np.ndarray): Входное RGB-изображение.
+
+        Returns:
+            np.ndarray: Одноканальное изображение в оттенках серого.
+        """
+        etime = time.time()
+        gray_img = np.dot(image[..., :3], [0.2989, 0.5870, 0.1140]).astype(np.uint8)
+        etime = time.time() - etime
+        print(f"Функция _rgb_to_grayscale_custom сработала за {etime:.3f} секунд.")
+        return gray_img
+
     def _gamma_correction(self, image: np.ndarray, gamma: float) -> np.ndarray:
         """
         Применяет гамма-коррекцию к изображению.
@@ -80,10 +133,26 @@ class ImageProcessing(interfaces.IImageProcessing):
         Returns:
             np.ndarray: Изображение после гамма-коррекции.
         """
+        etime = time.time()
         inv_gamma = 1.0 / gamma
         table = np.array([(i / 255.0) ** inv_gamma * 255
                           for i in range(256)]).astype("uint8")
+        etime = time.time() - etime
+        print(f"Функция _gamma сработала за {etime:.3f} секунд.")
         return cv2.LUT(image, table)
+
+    def _gamma_correction_custom(self, image: np.ndarray, gamma: float) -> np.ndarray:
+        etime = time.time()
+        i = np.arange(256)
+        normalized = i / 255.0
+        inv_gamma = 1.0 / gamma
+        corrected = normalized ** inv_gamma
+        result = corrected * 255
+        table = result.astype(np.uint8)
+        output_image = table[image]
+        etime = time.time() - etime
+        print(f"Функция _gamma_correction_custom сработала за {etime:.3f} секунд.")
+        return output_image
 
     def edge_detection(self, image: np.ndarray) -> np.ndarray:
         """
@@ -98,9 +167,29 @@ class ImageProcessing(interfaces.IImageProcessing):
         Returns:
             np.ndarray: Одноканальное изображение с выделенными границами.
         """
+
         gray = self._rgb_to_grayscale(image)
         edges = cv2.Canny(gray, 100, 200)
         return edges
+
+    SOBEL_X = np.array([[-1, 0, 1],
+                        [-2, 0, 2],
+                        [-1, 0, 1]], dtype=np.float32)
+
+    SOBEL_Y = np.array([[-1, -2, -1],
+                        [0, 0, 0],
+                        [1, 2, 1]], dtype=np.float32)
+
+    def edge_detection_custom(self, image: np.ndarray, threshold: float) -> np.ndarray:
+        etime = time.time()
+        gray = self._rgb_to_grayscale_custom(image)
+        ix = cv2.filter2D(gray, cv2.CV_32F, self.SOBEL_X)
+        iy = cv2.filter2D(gray, cv2.CV_32F, self.SOBEL_Y)
+        mag = np.sqrt(ix.astype(np.float32) ** 2 + iy.astype(np.float32) ** 2)
+        mag = (mag > threshold).astype(np.uint8) * 255
+        etime = time.time() - etime
+        print(f"функция edge_detection_custom сработала за {etime} секунд.")
+        return mag
 
     def corner_detection(self, image: np.ndarray) -> np.ndarray:
         """
@@ -122,6 +211,36 @@ class ImageProcessing(interfaces.IImageProcessing):
         result = image.copy()
         result[dst > 0.01 * dst.max()] = [255, 0, 0]
         return result
+
+    def corner_detection_custom(self, image: np.ndarray) -> np.ndarray:
+        etime = time.time()
+        gray = self._rgb_to_grayscale(image).astype(np.float32)
+        ix = self._convolution_custom(gray, self.SOBEL_X).astype(np.float32)
+        iy = self._convolution_custom(gray, self.SOBEL_Y).astype(np.float32)
+        ixx = ix * ix
+        ixy = ix * iy
+        iyy = iy * iy
+        gauss = np.array([[1, 2, 1],
+                          [2, 4, 2],
+                          [1, 2, 1]], dtype=np.float32) / 16.0
+
+        Sxx = self._convolution_custom(ixx, gauss)
+        Sxy = self._convolution_custom(ixy, gauss)
+        Syy = self._convolution_custom(iyy, gauss)
+        k = 0.01
+        det = Sxx * Syy - Sxy ** 2
+        trace = Sxx + Syy
+        R = det - k * trace ** 2
+        R_norm = (R - R.min()) / (R.max() - R.min()+1e-8)
+        corners = R_norm > 0.1
+        result = image.copy()
+        result[corners] = [255, 0, 0]
+        result.astype(np.float32)
+        etime = time.time() - etime
+        print(f"функция corner_detection_custom сработала за {etime} секунд.")
+        return result
+
+
 
     def circle_detection(self, image: np.ndarray) -> np.ndarray:
         """

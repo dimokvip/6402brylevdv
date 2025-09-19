@@ -41,6 +41,10 @@ class IImageProcessing(ABC):
         pass
 
     @abstractmethod
+    def _convolution_custom(self, image: np.ndarray, kernel: np.ndarray = None) -> np.ndarray:
+        pass
+
+    @abstractmethod
     def _rgb_to_grayscale(self, image: np.ndarray) -> np.ndarray:
         """
         Преобразует RGB-изображение в оттенки серого.
@@ -68,6 +72,20 @@ class IImageProcessing(ABC):
         pass
 
     @abstractmethod
+    def _gamma_correction_custom(self, image: np.ndarray, gamma: float) -> np.ndarray:
+        """
+        Применяет гамма-коррекцию к изображению.
+
+        Args:
+            image (np.ndarray): Входное изображение.
+            gamma (float): Значение гамма-коррекции.
+
+        Returns:
+            np.ndarray: Изображение после гамма-коррекции.
+        """
+        pass
+
+    @abstractmethod
     def edge_detection(self, image: np.ndarray) -> np.ndarray:
         """
         Выполняет обнаружение границ на изображении.
@@ -81,6 +99,10 @@ class IImageProcessing(ABC):
         pass
 
     @abstractmethod
+    def edge_detection_custom(self, image: np.ndarray, threshold: float) -> np.ndarray:
+        pass
+
+    @abstractmethod
     def corner_detection(self, image: np.ndarray) -> np.ndarray:
         """
         Выполняет обнаружение углов на изображении.
@@ -91,6 +113,10 @@ class IImageProcessing(ABC):
         Returns:
             np.ndarray: Изображение с выделенными углами.
         """
+        pass
+
+    @abstractmethod
+    def corner_detection_custom(self, image: np.ndarray) -> np.ndarray:
         pass
 
     @abstractmethod

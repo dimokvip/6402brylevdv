@@ -25,6 +25,7 @@ main.py
 """
 
 import argparse
+
 import os
 
 import cv2
@@ -39,8 +40,16 @@ def main() -> None:
         "method",
         choices=[
             "edges",
+            "edges_c",
             "corners",
+            "corners_c",
             "circles",
+            "gamma",
+            "gamma_c",
+            "convolution",
+            "convolution_c",
+            "grayscale",
+            "grayscale_c"
         ],
         help="Метод обработки: edges, corners, circles",
     )
@@ -70,6 +79,22 @@ def main() -> None:
         result = processor.corner_detection(image)
     elif args.method == "circles":
         result = processor.circle_detection(image)
+    elif args.method == "gamma":
+        result = processor._gamma_correction(image, 0.1)
+    elif args.method == "gamma_c":
+        result = processor._gamma_correction_custom(image, 5)
+    elif args.method == "convolution":
+        result = processor._convolution(image)
+    elif args.method == "convolution_c":
+        result = processor._convolution_custom(image)
+    elif args.method == "grayscale":
+        result = processor._rgb_to_grayscale(image)
+    elif args.method == "grayscale_c":
+        result = processor._rgb_to_grayscale_custom(image)
+    elif args.method == "edges_c":
+        result = processor.edge_detection_custom(image, 110)
+    elif args.method == "corners_c":
+        result = processor.corner_detection_custom(image)
     else:
         print("Ошибка: неизвестный метод")
         return
