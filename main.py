@@ -26,9 +26,10 @@ main.py
 
 import argparse
 import os
+from math import gamma
 
 import cv2
-
+import numpy as np
 from implementation import ImageProcessing
 
 def main() -> None:
@@ -41,8 +42,12 @@ def main() -> None:
             "edges",
             "corners",
             "circles",
+            "conv",
+            "rgb",
+            "gamma"
+
         ],
-        help="Метод обработки: edges, corners, circles",
+        help="Метод обработки: edges, corners, circles, conv",
     )
     parser.add_argument(
         "input",
@@ -64,12 +69,25 @@ def main() -> None:
     processor = ImageProcessing()
 
     # Выбор метода
+    shape1 = np.array([
+        [1, 0, 1],
+        [0, 1, 0],
+        [1, 0, 1]
+    ])
+
     if args.method == "edges":
         result = processor.edge_detection(image)
     elif args.method == "corners":
         result = processor.corner_detection(image)
     elif args.method == "circles":
         result = processor.circle_detection(image)
+    elif args.method == "conv":
+        result = processor._convolution(image,shape1)
+    elif args.method == "rgb":
+        result = processor._rgb_to_grayscale(image)
+    elif args.method == "gamma":
+        gamma = float(input())
+        result = processor._gamma_correction(image, gamma)
     else:
         print("Ошибка: неизвестный метод")
         return
