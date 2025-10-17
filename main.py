@@ -26,11 +26,9 @@ main.py
 
 import argparse
 import os
-from math import gamma
-
 import cv2
-import numpy as np
 from implementation import ImageProcessing
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(
@@ -40,14 +38,18 @@ def main() -> None:
         "method",
         choices=[
             "edges",
+            "edges_c",
             "corners",
+            "corners_c",
             "circles",
-            "conv",
-            "rgb",
-            "gamma"
-
+            "gamma",
+            "gamma_c",
+            "convolution",
+            "convolution_c",
+            "grayscale",
+            "grayscale_c"
         ],
-        help="Метод обработки: edges, corners, circles, conv",
+        help="Метод обработки: edges, corners, circles",
     )
     parser.add_argument(
         "input",
@@ -69,25 +71,28 @@ def main() -> None:
     processor = ImageProcessing()
 
     # Выбор метода
-    shape1 = np.array([
-        [1, 0, 1],
-        [0, 1, 0],
-        [1, 0, 1]
-    ])
-
     if args.method == "edges":
         result = processor.edge_detection(image)
     elif args.method == "corners":
         result = processor.corner_detection(image)
     elif args.method == "circles":
         result = processor.circle_detection(image)
-    elif args.method == "conv":
-        result = processor._convolution(image,shape1)
-    elif args.method == "rgb":
-        result = processor._rgb_to_grayscale(image)
     elif args.method == "gamma":
-        gamma = float(input())
-        result = processor._gamma_correction(image, gamma)
+        result = processor._gamma_correction(image, 0.1)
+    elif args.method == "gamma_c":
+        result = processor._gamma_correction_custom(image, 5)
+    elif args.method == "convolution":
+        result = processor._convolution(image)
+    elif args.method == "convolution_c":
+        result = processor._convolution_custom(image)
+    elif args.method == "grayscale":
+        result = processor._rgb_to_grayscale(image)
+    elif args.method == "grayscale_c":
+        result = processor._rgb_to_grayscale_custom(image)
+    elif args.method == "edges_c":
+        result = processor.edge_detection_custom(image, 110)
+    elif args.method == "corners_c":
+        result = processor.corner_detection_custom(image)
     else:
         print("Ошибка: неизвестный метод")
         return
