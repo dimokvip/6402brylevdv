@@ -25,12 +25,10 @@ main.py
 """
 
 import argparse
-
 import os
-
 import cv2
-
 from implementation import ImageProcessing
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(

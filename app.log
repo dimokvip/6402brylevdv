@@ -1,0 +1,71 @@
+2025-12-06 00:56:28,816 [INFO] [__main__] main_cat_logger.py:24 - Запуск программы: out_dir=lab5_results, limit=3
+2025-12-06 00:56:28,817 [DEBUG] [asyncio] proactor_events.py:634 - Using proactor: IocpProactor
+2025-12-06 00:56:28,819 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 12720] download_and_process started
+2025-12-06 00:56:28,819 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 12720] fetch_cats started
+2025-12-06 00:56:28,819 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:39 - Запрос к Cat API: limit=3
+2025-12-06 00:56:30,039 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:47 - Cat API status=200, body=[{"breeds":[{"weight":{"imperial":"5 - 10","metric":"2 - 5"},"id":"orie","name":"Oriental","cfa_url":"http://cfa.org/Breeds/BreedsKthruR/Oriental.aspx","vetstreet_url":"http://www.vetstreet.com/cats/oriental","vcahospitals_url":"https://vcahospitals.com/know-your-pet/cat-breeds/oriental","temperamen
+2025-12-06 00:56:30,040 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:57 - Тип ответа: <class 'list'>, длина: 3
+2025-12-06 00:56:30,041 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:73 - Получено 3 записей о котах
+2025-12-06 00:56:30,041 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 12720] fetch_cats took 1.222s
+2025-12-06 00:56:30,044 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:101 - [ASYNC][PID 12720] Начало загрузки и обработки...
+2025-12-06 00:56:30,045 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 12720] start download idx=3 url=https://cdn2.thecatapi.com/images/NfXOA9VEf.jpg
+2025-12-06 00:56:30,046 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 12720] start download idx=2 url=https://cdn2.thecatapi.com/images/HNNrk-UxN.jpg
+2025-12-06 00:56:30,046 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 12720] start download idx=1 url=https://cdn2.thecatapi.com/images/NTsRW30uC.jpg
+2025-12-06 00:56:30,770 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 12720] 2 скачано, отправляю на обработку...
+2025-12-06 00:56:30,868 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 12720] 3 скачано, отправляю на обработку...
+2025-12-06 00:56:31,295 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 12720] 2 (Siberian) оригинал и edges сохранены.
+2025-12-06 00:56:31,308 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 12720] 3 (Toyger) оригинал и edges сохранены.
+2025-12-06 00:56:32,699 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 12720] 1 скачано, отправляю на обработку...
+2025-12-06 00:56:32,726 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 12720] 1 (Oriental) оригинал и edges сохранены.
+2025-12-06 00:56:32,774 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:148 - [DONE][PID 12720] Все изображения загружены и обработаны.
+2025-12-06 00:56:32,775 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 12720] download_and_process took 3.956s
+2025-12-06 00:56:32,775 [INFO] [__main__] main_cat_logger.py:26 - Завершение программы
+2025-12-06 01:08:30,432 [DEBUG] [asyncio] proactor_events.py:634 - Using proactor: IocpProactor
+2025-12-06 01:08:30,433 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 2100] download_and_process started
+2025-12-06 01:08:30,436 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:101 - [ASYNC][PID 2100] Начало загрузки и обработки...
+2025-12-06 01:08:30,436 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 2100] start download idx=1 url=https://example.com/cat1.png
+2025-12-06 01:08:30,437 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 2100] 1 скачано, отправляю на обработку...
+2025-12-06 01:08:30,823 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 2100] 1 (Test Breed) оригинал и edges сохранены.
+2025-12-06 01:08:30,857 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:148 - [DONE][PID 2100] Все изображения загружены и обработаны.
+2025-12-06 01:08:30,858 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 2100] download_and_process took 0.425s
+2025-12-06 01:08:30,861 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:89 - [PROC][PID 2100] 1 обработано в подпроцессе
+2025-12-06 01:11:48,170 [DEBUG] [asyncio] proactor_events.py:634 - Using proactor: IocpProactor
+2025-12-06 01:11:48,170 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 4276] download_and_process started
+2025-12-06 01:11:48,171 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:101 - [ASYNC][PID 4276] Начало загрузки и обработки...
+2025-12-06 01:11:48,171 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 4276] start download idx=1 url=https://example.com/cat1.png
+2025-12-06 01:11:48,173 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 4276] 1 скачано, отправляю на обработку...
+2025-12-06 01:11:48,492 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 4276] 1 (Test Breed) оригинал и edges сохранены.
+2025-12-06 01:11:48,522 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:148 - [DONE][PID 4276] Все изображения загружены и обработаны.
+2025-12-06 01:11:48,523 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 4276] download_and_process took 0.353s
+2025-12-06 01:11:48,524 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:89 - [PROC][PID 4276] 1 обработано в подпроцессе
+2025-12-16 21:22:59,507 [INFO] [__main__] main_cat_logger.py:24 - Запуск программы: out_dir=log_res, limit=3
+2025-12-16 21:22:59,519 [DEBUG] [asyncio] proactor_events.py:634 - Using proactor: IocpProactor
+2025-12-16 21:22:59,520 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 20368] download_and_process started
+2025-12-16 21:22:59,522 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 20368] fetch_cats started
+2025-12-16 21:22:59,522 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:39 - Запрос к Cat API: limit=3
+2025-12-16 21:23:00,680 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:47 - Cat API status=200, body=[{"breeds":[{"weight":{"imperial":"6 - 12","metric":"3 - 7"},"id":"beng","name":"Bengal","cfa_url":"http://cfa.org/Breeds/BreedsAB/Bengal.aspx","vetstreet_url":"http://www.vetstreet.com/cats/bengal","vcahospitals_url":"https://vcahospitals.com/know-your-pet/cat-breeds/bengal","temperament":"Alert, A
+2025-12-16 21:23:00,682 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:57 - Тип ответа: <class 'list'>, длина: 3
+2025-12-16 21:23:00,682 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:73 - Получено 3 записей о котах
+2025-12-16 21:23:00,683 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 20368] fetch_cats took 1.161s
+2025-12-16 21:23:00,688 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:101 - [ASYNC][PID 20368] Начало загрузки и обработки...
+2025-12-16 21:23:00,689 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 20368] start download idx=3 url=https://cdn2.thecatapi.com/images/ie5eM6OOa.jpg
+2025-12-16 21:23:00,690 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 20368] start download idx=2 url=https://cdn2.thecatapi.com/images/yFwzO96ds.jpg
+2025-12-16 21:23:00,691 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 20368] start download idx=1 url=https://cdn2.thecatapi.com/images/VZ3qFLIe3.jpg
+2025-12-16 21:23:01,351 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 20368] 1 скачано, отправляю на обработку...
+2025-12-16 21:23:01,387 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 20368] 2 скачано, отправляю на обработку...
+2025-12-16 21:23:01,416 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 20368] 3 скачано, отправляю на обработку...
+2025-12-16 21:23:02,026 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 20368] 1 (Bengal) оригинал и edges сохранены.
+2025-12-16 21:23:02,027 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 20368] 2 (Devon Rex) оригинал и edges сохранены.
+2025-12-16 21:23:02,047 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 20368] 3 (Savannah) оригинал и edges сохранены.
+2025-12-16 21:23:02,105 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:148 - [DONE][PID 20368] Все изображения загружены и обработаны.
+2025-12-16 21:23:02,106 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 20368] download_and_process took 2.585s
+2025-12-16 21:23:02,108 [INFO] [__main__] main_cat_logger.py:26 - Завершение программы
+2025-12-16 21:26:04,865 [DEBUG] [asyncio] proactor_events.py:634 - Using proactor: IocpProactor
+2025-12-16 21:26:04,867 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:21 - [TIMER][PID 19232] download_and_process started
+2025-12-16 21:26:04,870 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:101 - [ASYNC][PID 19232] Начало загрузки и обработки...
+2025-12-16 21:26:04,871 [DEBUG] [implementation.cat_processor_logger] cat_processor_logger.py:108 - [DL][PID 19232] start download idx=1 url=https://example.com/cat1.png
+2025-12-16 21:26:04,872 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:112 - [DL][PID 19232] 1 скачано, отправляю на обработку...
+2025-12-16 21:26:05,512 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:134 - [SAVE][PID 19232] 1 (Test Breed) оригинал и edges сохранены.
+2025-12-16 21:26:05,574 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:148 - [DONE][PID 19232] Все изображения загружены и обработаны.
+2025-12-16 21:26:05,574 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:28 - [TIMER][PID 19232] download_and_process took 0.707s
+2025-12-16 21:26:05,577 [INFO] [implementation.cat_processor_logger] cat_processor_logger.py:89 - [PROC][PID 19232] 1 обработано в подпроцессе
